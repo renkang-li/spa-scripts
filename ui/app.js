@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function bindElements() {
   elements.workspaceRoot = document.getElementById('workspace-root');
-  elements.glabStatus = document.getElementById('glab-status');
   elements.projectSearch = document.getElementById('project-search');
   elements.projectSummary = document.getElementById('project-summary');
   elements.projectList = document.getElementById('project-list');
@@ -158,7 +157,6 @@ async function api(path, options = {}) {
 async function loadEnvironment() {
   const environment = await api('/api/environment');
   elements.workspaceRoot.textContent = environment.workspaceRoot || '未配置';
-  elements.glabStatus.textContent = environment.glabAvailable ? 'Ready' : 'Missing';
 }
 
 async function refreshProjects() {
